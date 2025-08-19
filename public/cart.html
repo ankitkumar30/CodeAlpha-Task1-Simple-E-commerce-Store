@@ -1,0 +1,30 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div><strong>Simple Store</strong></div>
+  <nav>
+    <a href="/">Home</a>
+    <a id="meLink" href="/login.html">Login</a>
+  </nav>
+</header>
+<div class="container">
+  <h2>Your Cart</h2>
+  <div id="cart"></div>
+  <div style="margin-top:16px;display:flex;gap:8px">
+    <button onclick="clearCart()">Clear</button>
+    <button class="primary" onclick="checkout()">Checkout</button>
+  </div>
+</div>
+<script src="/shared.js"></script>
+<script>
+refreshCartUI();
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div><strong>Simple Store</strong></div>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/login.html">Login</a>
+  </nav>
+</header>
+<div class="container">
+  <form id="regForm">
+    <h3>Create Account</h3>
+    <div><input name="name" placeholder="Full Name" required></div>
+    <div style="margin-top:10px"><input name="email" placeholder="Email" required></div>
+    <div style="margin-top:10px"><input type="password" name="password" placeholder="Password" required></div>
+    <div style="margin-top:10px"><button class="primary" type="submit">Register</button></div>
+  </form>
+</div>
+<script src="/shared.js"></script>
+<script>
+document.getElementById('regForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target).entries());
+  const res = await fetch('/api/register', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
+  const json = await res.json();
+  if (res.ok) { alert('Registered! Please login.'); location.href='/login.html'; }
+  else alert(json.error || 'Failed');
+});
+</script>
+</body>
+</html>
